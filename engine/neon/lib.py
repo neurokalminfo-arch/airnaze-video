@@ -1106,3 +1106,103 @@ def engine_gear(g, t, cx, cy, r=120, speed=1.0, col=None, a=1.0, glow=0.0):
     g.close_path(); g.set_source_rgba(*col, 0.15 * a); g.fill_preserve(); g.set_source_rgba(*col, 0.95 * a); g.set_line_width(7); g.set_line_join(1); g.stroke()
     g.arc(0, 0, r * 0.3, 0, 6.3); g.stroke()
     g.restore()
+
+
+# ---------------- añadidas 28-11-2026: local cerrado lleno de gente, ventana que se abre y vaso de agua ----------------
+def crowd_room(F, t, heat=1.0, haze=1.0, cx=540, floor=1450, sign="BAR"):
+    """Interior de un local cerrado de noche (bar, cine, tiendas): rótulo de neón, siluetas de gente que se mecen,
+    radiador que brilla (`heat` 0..1) y bruma cálida que flota (`haze` 0..1): aire caliente, seco y cargado."""
+    c, g = F.b, F.g
+    c.set_source(lin(0, 0, 0, H, [(0, (0.09, 0.05, 0.16)), (0.6, (0.2, 0.08, 0.22)), (1, (0.06, 0.03, 0.1))])); c.paint()
+    c.set_source_rgba(0.3, 0.14, 0.3, 0.6); c.rectangle(0, floor, W, H - floor); c.fill()
+    # rótulo de neón
+    c.select_font_face("Inter Display", 0, 1); c.set_font_size(130); e = c.text_extents(sign or " ")
+    fl = 0.85 + 0.15 * (math.sin(t * 13) > -0.9)
+    for lw, a in (((18, 0.25), (6, 0.95)) if sign else ()):
+        g.set_source_rgba(*PINK, a * fl); g.set_line_width(lw); g.select_font_face("Inter Display", 0, 1); g.set_font_size(130)
+        g.move_to(cx - e.x_advance / 2, 720); g.text_path(sign); g.stroke()
+    # radiador
+    rx, ry = 760, floor - 260
+    for i in range(6):
+        rrect(g, rx + i * 44, ry, 32, 220, 12); g.set_source_rgba(*mix(GOLD, RED, heat), 0.25 + 0.6 * heat); g.set_line_width(6); g.stroke()
+    if heat > 0:
+        g.set_source(rad(rx + 120, ry + 100, 10, 330, [(0, (1, 0.5, 0.3, 0.35 * heat)), (1, (1, 0.5, 0.3, 0))])); g.arc(rx + 120, ry + 100, 330, 0, 6.3); g.fill()
+        for k in range(4):
+            p = (t * 0.6 + k / 4) % 1
+            heat_wave(g, rx + 40 + k * 60, ry - 10, -math.pi / 2, p, mix(GOLD, RED, 0.5), 0.8 * heat, ln=150)
+    # siluetas de gente
+    r = random.Random(21)
+    for i in range(7):
+        x = 90 + i * 140 + r.uniform(-20, 20); h = r.uniform(380, 470); sw = 10 * math.sin(t * 1.6 + i)
+        if 700 < x < 1060: x -= 30 * (i % 2)
+        col = (0.12, 0.07, 0.22)
+        c.save(); c.translate(x + sw, floor)
+        c.set_source_rgb(*col); c.arc(0, -h, 46, 0, 6.3); c.fill()
+        rrect(c, -70, -h + 52, 140, h - 52, 60); c.fill()
+        c.restore()
+        g.set_source_rgba(*VIO, 0.6); g.set_line_width(4); g.arc(x + sw, floor - h, 46, math.pi, 2 * math.pi); g.stroke()
+        g.move_to(x + sw - 70, floor - h + 110); g.curve_to(x + sw - 70, floor - h + 60, x + sw - 40, floor - h + 52, x + sw, floor - h + 52); g.curve_to(x + sw + 40, floor - h + 52, x + sw + 70, floor - h + 60, x + sw + 70, floor - h + 110); g.stroke()
+    # bruma cálida
+    if haze > 0:
+        rr = random.Random(4)
+        for i in range(70):
+            x = (rr.uniform(0, W) + t * rr.uniform(-15, 15)) % W; y = (rr.uniform(700, floor) - t * rr.uniform(5, 25))
+            y = 700 + (y - 700) % (floor - 700)
+            g.set_source_rgba(1, 0.7, 0.5, haze * rr.uniform(0.12, 0.45)); g.arc(x, y, rr.uniform(2, 5), 0, 6.3); g.fill()
+        c.set_source(lin(0, 700, 0, floor, [(0, (1, 0.55, 0.45, 0)), (0.5, (1, 0.55, 0.45, 0.12 * haze)), (1, (1, 0.55, 0.45, 0))])); c.rectangle(0, 700, W, floor - 700); c.fill()
+
+
+def window_open(F, t, opening=1.0, cx=540, cy=1000, s=1.0):
+    """Ventana grande de neón vista desde dentro: las hojas se abren (`opening` 0..1), entra aire fresco cian
+    y sale la bruma cálida rosa. Noche con luna y estrellas al otro lado."""
+    c, g = F.b, F.g
+    bg_night(c)
+    ww, wh = 560 * s, 760 * s; x0, y0 = cx - ww / 2, cy - wh / 2
+    c.rectangle(x0, y0, ww, wh); c.set_source(lin(0, y0, 0, y0 + wh, [(0, (0.08, 0.1, 0.3)), (1, (0.2, 0.16, 0.45))])); c.fill()
+    r = random.Random(8)
+    for i in range(28):
+        c.set_source_rgba(1, 1, 1, r.uniform(0.3, 0.9) * (0.7 + 0.3 * math.sin(t * 3 + i)))
+        c.arc(x0 + r.uniform(10, ww - 10), y0 + r.uniform(10, wh * 0.6), r.uniform(1, 2.6), 0, 6.3); c.fill()
+    c.set_source_rgb(0.98, 0.95, 0.85); c.arc(x0 + ww * 0.7, y0 + 150 * s, 40 * s, 0, 6.3); c.fill()
+    g.set_source_rgba(*VIO, 0.9); g.set_line_width(10); g.rectangle(x0, y0, ww, wh); g.stroke()
+    # hojas (perspectiva: se estrechan al abrirse)
+    op = clamp(opening)
+    for side in (-1, 1):
+        hx = x0 if side < 0 else x0 + ww
+        w = (ww / 2) * (1 - 0.82 * op); sk = 60 * s * op
+        g.set_source_rgba(*CYAN, 0.9); g.set_line_width(8); g.set_line_join(1)
+        g.move_to(hx, y0); g.line_to(hx - side * w, y0 - sk); g.line_to(hx - side * w, y0 + wh + sk); g.line_to(hx, y0 + wh); g.close_path()
+        g.set_source_rgba(*CYAN, 0.08); g.fill_preserve(); g.set_source_rgba(*CYAN, 0.9); g.stroke()
+        g.move_to(hx - side * w * 0.5, y0 - sk * 0.5); g.line_to(hx - side * w * 0.5, y0 + wh + sk * 0.5); g.set_line_width(4); g.stroke()
+    if op > 0.2:
+        k = clamp((op - 0.2) / 0.5)
+        breeze(g, t, k, x0=cx - 250 * s, x1=W + 100, y0=cy - 250 * s, y1=cy + 300 * s)
+        rr = random.Random(12)
+        for i in range(25):
+            p = (t * rr.uniform(0.2, 0.35) + rr.random()) % 1
+            x = lerp(rr.uniform(80, 1000), cx + rr.uniform(-150, 150), p); y = lerp(rr.uniform(1300, 1700), cy + rr.uniform(-200, 200), p)
+            g.set_source_rgba(1, 0.6, 0.55, k * 0.6 * (1 - p)); g.arc(x, y, 4, 0, 6.3); g.fill()
+
+
+def water_glass(g, t, fill=1.0, cx=540, cy=1050, s=1.0, col=None, a=1.0):
+    """Vaso de neón que se llena de agua (`fill` 0..1) con burbujitas y una gota que cae al principio."""
+    col = col or CYAN
+    g.save(); g.translate(cx, cy); g.scale(s, s)
+    top, bot, wt, wb = -260, 260, 190, 140
+    fl = clamp(fill); yw = bot - (bot - top - 40) * fl
+    if fl > 0:
+        wy = lambda y: wb + (wt - wb) * (bot - y) / (bot - top)
+        g.move_to(-wy(yw) + 12, yw)
+        for k in range(21):
+            u = k / 20; x = lerp(-wy(yw) + 12, wy(yw) - 12, u); g.line_to(x, yw + 8 * math.sin(u * 9 + t * 4))
+        g.line_to(wb - 12, bot - 10); g.line_to(-wb + 12, bot - 10); g.close_path()
+        g.set_source_rgba(*col, 0.35 * a); g.fill()
+        rr = random.Random(2)
+        for i in range(8):
+            p = (t * rr.uniform(0.3, 0.6) + rr.random()) % 1; y = lerp(bot - 20, yw + 10, p)
+            if y > yw:
+                g.set_source_rgba(1, 1, 1, 0.6 * a * (1 - p)); g.arc(rr.uniform(-100, 100), y, rr.uniform(4, 8), 0, 6.3); g.fill()
+    for lw, aa in ((16, 0.25), (7, 0.95)):
+        g.set_source_rgba(*col, aa * a); g.set_line_width(lw); g.set_line_join(1)
+        g.move_to(-wt, top); g.line_to(-wb, bot); g.line_to(wb, bot); g.line_to(wt, top); g.stroke()
+    g.restore()
