@@ -3,6 +3,13 @@
 Cada ejecución crea **1 vídeo corto** (1080x1920, 35–46 s, voz + música) con el estilo **noche neón** y lo deja programado en Metricool para Instagram (@myairnaze, Reel) y TikTok (@myairnaze).
 Hay dos ejecuciones al día: slot `am` = **10:00** y slot `pm` = **19:00** (hora de Madrid). Se publica sin revisión previa.
 
+## Cola de reels ya hechos (manda sobre el paso 3 mientras queden pendientes)
+Desde el 02-12-2026, antes de crear un vídeo nuevo, mira `cola/cola.json`:
+- Recorre `orden` y toma el primer elemento con `estado: "listo"` cuya carpeta exista con `final.mp4` + `spec.json`. Respeta las notas: **almohada va siempre la última** (solo cuando botella ya esté `publicado`). Si botella sigue en `pendiente-archivo`, no publiques almohada: haz un vídeo noche neón normal ese día y avisa en el resumen de que falta la botella original.
+- Para publicarlo: mueve la carpeta a `episodes/AAAA-MM-DD-<id>-<slot>/` (`git mv`), pon en su `spec.json` el `slot` y `publish_at` de hoy, marca el elemento como `estado: "publicado"` con su `episodio`, haz commit y push, comprueba la URL raw (200) y prográmalo en Metricool igual que el paso 6 (caption + hashtags, `tiktok_title`). No lo vuelvas a renderizar ni lo modifiques.
+- Estos reels vienen de anuncios y el dueño los aprobó para orgánico tal cual (excepción a "AirNaze en una sola escena"); aun así nunca deben llevar precio.
+- Cuando no quede nada `listo` ni `pendiente-archivo`, vuelve a la producción normal noche neón.
+
 ## Pasos de cada ejecución
 1. `bash engine/neon/setup.sh` (dependencias + fuente Inter). La voz es la de **Carlos en ElevenLabs**: la clave llega en el prompt de la tarea y se usa SOLO como variable de entorno `ELEVENLABS_API_KEY` (nunca en archivos: el repo es público).
 2. Lee **`ESTRATEGIA.md`** (embudo, series, calendario semanal) y **`aprendizajes.md`** (lo que dicen los datos; manda sobre el calendario base). Haz lo que toque hoy según el día de la semana y el slot; si hay una promesa de CTA pendiente, prioriza cumplirla.

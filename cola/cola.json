@@ -1,0 +1,21 @@
+{
+ "_nota": "Reels ya hechos que se publican ANTES de volver a producir vídeos noche neón. Ver CLAUDE.md, sección 'Cola de reels ya hechos'.",
+ "orden": [
+  {
+   "id": "ronco",
+   "estado": "publicado",
+   "episodio": "episodes/2026-12-02-ronco-pm"
+  },
+  {
+   "id": "botella",
+   "estado": "pendiente-archivo",
+   "nota": "Falta la versión ORIGINAL de ad-h02-botella (35 s). Al recibirla, cortar el tramo del precio ('Pack de 3 meses por 49,90, con funda de viaje') y dejarla en cola/botella/ con final.mp4 + spec.json."
+  },
+  {
+   "id": "almohada",
+   "estado": "listo",
+   "carpeta": "cola/almohada",
+   "nota": "Siempre la última: solo después de que se haya publicado botella."
+  }
+ ]
+}
