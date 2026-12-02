@@ -1,0 +1,181 @@
+{
+ "format": "carrusel",
+ "style": "noche-neon",
+ "slot": "pm",
+ "pillar": "descanso",
+ "stage": "atraer",
+ "series": "tu-noche-mejor",
+ "hook_type": "pregunta",
+ "cta": "guardar",
+ "topic": "5 señales de que duermes con la boca abierta (y qué hacer esta noche)",
+ "caption": "5 señales de que duermes con la boca abierta 😮‍💨🌙 La 4 casi nadie la relaciona.\n\n¿Cuántas tienes tú? Cuéntamelo en comentarios 👇\n\n📌 Guárdalo para revisarlo esta noche y mándaselo a quien duerme a tu lado.",
+ "hashtags": [
+  "#dormirmejor",
+  "#bocaseca",
+  "#respiracionnasal",
+  "#rutinadenoche",
+  "#descanso",
+  "#airnaze"
+ ],
+ "tiktok_title": "5 señales de que duermes con la boca abierta",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titulo": "5 señales de que duermes con la boca abierta",
+   "clave": [
+    "boca",
+    "abierta"
+   ],
+   "texto": "La 4 casi nadie la relaciona.",
+   "escena": {
+    "nombre": "dormitorio",
+    "boca": 1,
+    "aire_boca": 1,
+    "glow": [
+     "red",
+     0.4
+    ],
+    "hora": "3:12",
+    "t": 2.5
+   }
+  },
+  {
+   "tipo": "info",
+   "numero": "1",
+   "titulo": "Te despiertas con la boca seca",
+   "clave": [
+    "seca"
+   ],
+   "texto": "De noche fabricas menos saliva. Si además el aire entra por la boca durante horas, se seca.",
+   "escena": {
+    "nombre": "dormitorio",
+    "boca": 1,
+    "aire_boca": 1,
+    "t": 3.1,
+    "recorte": [
+     360,
+     840,
+     860,
+     1220
+    ]
+   }
+  },
+  {
+   "tipo": "info",
+   "numero": "2",
+   "titulo": "Amaneces con la almohada mojada",
+   "clave": [
+    "almohada"
+   ],
+   "texto": "Con la boca abierta, la saliva se escapa. Pasa mucho más de lo que crees.",
+   "escena": {
+    "nombre": "dormitorio",
+    "boca": 0.8,
+    "t": 1.4,
+    "recorte": [
+     360,
+     840,
+     860,
+     1220
+    ]
+   }
+  },
+  {
+   "tipo": "info",
+   "numero": "3",
+   "titulo": "La garganta rasposa al despertar",
+   "clave": [
+    "garganta"
+   ],
+   "texto": "Por la boca el aire llega frío y seco. La nariz es la que lo calienta y lo humedece.",
+   "escena": {
+    "nombre": "nariz",
+    "t": 2.0
+   }
+  },
+  {
+   "tipo": "info",
+   "numero": "4",
+   "titulo": "Te dicen que roncas",
+   "clave": [
+    "roncas"
+   ],
+   "texto": "Con la boca abierta, la mandíbula cae hacia atrás y el aire pasa por un hueco más estrecho.",
+   "escena": {
+    "nombre": "dormitorio",
+    "boca": 1,
+    "ronquido": 1,
+    "t": 2.2,
+    "recorte": [
+     360,
+     840,
+     860,
+     1220
+    ]
+   }
+  },
+  {
+   "tipo": "info",
+   "numero": "5",
+   "titulo": "Te acuestas con la nariz tapada",
+   "clave": [
+    "tapada"
+   ],
+   "texto": "Si no entra aire por la nariz, la boca toma el relevo sin que te enteres.",
+   "escena": {
+    "nombre": "nariz",
+    "swell_l": 0.8,
+    "swell_r": 0.5,
+    "x_l": 1,
+    "t": 2.5
+   }
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Esta noche, prueba esto",
+   "clave": [
+    "esta",
+    "noche"
+   ],
+   "izq": {
+    "titulo": "Lo de siempre",
+    "texto": "Cuarto cargado, móvil hasta tarde y a dormir con la nariz tapada."
+   },
+   "der": {
+    "titulo": "Lo que ayuda",
+    "texto": "Ventila 5 minutos, nariz limpia y unas respiraciones lentas por la nariz."
+   },
+   "escena": {
+    "nombre": "nariz",
+    "pl": -0.6,
+    "pr": -0.6,
+    "t": 2.0,
+    "recorte": [
+     140,
+     560,
+     940,
+     1300
+    ]
+   }
+  },
+  {
+   "tipo": "producto",
+   "titulo": "¿Notas la nariz algo cerrada?",
+   "clave": [
+    "cerrada?"
+   ],
+   "items": [
+    "Pads que se pegan por fuera",
+    "Un arco que se conecta a ellos",
+    "Para que el aire pase más fácil"
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "¿Cuántas tienes?",
+   "texto": "Cuéntamelo en comentarios: 1, 2, 3, 4 o 5.",
+   "guardar": "Guárdalo para revisarlo esta noche",
+   "compartir": "Mándaselo a quien duerme a tu lado"
+  }
+ ]
+}

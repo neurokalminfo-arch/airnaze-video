@@ -27,6 +27,7 @@ def timeline(L):
         if t > t_otro: hg = (L.CYAN, ramp(t, t_otro, t_otro + 0.4))
         L.bedroom(F, t, head_glow=hg, nose_air=ramp(t, t_perf, t_perf + 0.4))
         L.badge(F.o, t, 0.4, 860, 640, "3:12")
+        L.hook_title(F.o, t, "¿Se te tapa siempre un lado?", clave=["un", "lado?"])
 
     def turnos(F, t, t0):                     # 2 · no es un resfriado: la nariz se turna
         L.bg_holo(F.b, t); F.cam(0.94 + 0.06 * back((t - t0) / 0.35))

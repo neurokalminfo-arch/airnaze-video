@@ -11,7 +11,10 @@ Todo se dibuja con código (`engine/neon/lib.py`): **nada de Higgsfield ni IA de
 Ejemplo completo y funcionando: `muestras/neon-ciclo-nasal/` (spec.json + scenes.py + final.mp4). **Léelo antes de escribir un episodio.**
 
 ## Guion (spec.json → `voice`)
-- Un único texto (`voice`) de **560–760 caracteres** → 35–46 s. Máximo 48 s.
+- Un único texto (`voice`) de **450–650 caracteres** → 28–40 s. Máximo 45 s.
+- **Primer segundo**: `L.hook_title(F.o, t, "Frase de 3–7 palabras", clave=[...])` en la primera escena (visible desde el fotograma 0) + algo que ya se mueve. Nada de contexto antes del segundo 6: la frase 2 es la prueba, el dato o el truco.
+- **Final en bucle**: la última frase enlaza con la primera ("…y por eso, la próxima vez que se te tape un lado…").
+- **CTA de guardar y/o compartir** con motivo concreto ("guárdalo para esta noche", "mándaselo a quien duerme a tu lado").
 - Estructura: **gancho-paradoja** (pregunta sobre algo que le pasa a todo el mundo, sin marca) → **"No es X, es Y"** → **mecanismo** en 3–5 ideas visuales → **consecuencia** que reconoces ("por eso te levantas con la boca seca") → **truco práctico** → **AirNaze en una frase** con lo que se puede decir (pads por fuera + arco que se conecta, para que el aire pase más fácil) → **CTA** de comentar/guardar con pregunta concreta.
 - Frases cortas, segunda persona, español de España. Datos solo ciertos y generales (comprueba con búsqueda web si dudas; si no, sin cifra).
 
@@ -34,6 +37,13 @@ Ejemplo completo y funcionando: `muestras/neon-ciclo-nasal/` (spec.json + scenes
 - Subtítulos arriba (y=262), etiquetas en la parte baja (y≈1550–1700) o junto al objeto; nunca tapes la escena principal ni el subtítulo.
 - Cada vídeo nuevo: **cambia al menos 3 metáforas** respecto al anterior (no repitas la misma secuencia de escenas), y cambia `music_seed`.
 - Revisa SIEMPRE la hoja de contacto (`--frames`): textos completos, nada cortado ni solapado, ninguna escena vacía al principio.
+
+## Carruseles (día alterno con los reels)
+Motor `engine/neon/carrusel.py` → diapositivas 1080x1350 (4:5) que sirven para carrusel de Instagram y modo foto de TikTok. Ejemplo: `muestras/neon-carrusel-boca-abierta/spec.json`.
+- 7–9 diapositivas en `spec.json["slides"]`, `"format": "carrusel"`. Tipos: `portada` (gancho de curiosidad + `texto` que pica: "La 4 casi nadie la relaciona"), `info` (`numero`, `titulo` ≤ 8 palabras, `texto` ≤ 200 caracteres), `comparar` (mal ✖ vs bien ✓), `producto` (AirNaze, penúltima, rasgos reales, nunca dibujado), `cierre` (`guardar` + `compartir` con destinatario concreto).
+- `clave`: 1–2 palabras resaltadas por diapositiva. `escena`: dibujo con las primitivas (`dormitorio`, `nariz`, `ondas`, `dato`) o una propia en `episodes/<id>/escenas.py` (`def nombre(F, t, **params)` sobre lienzo 1080x1920; ajusta `recorte`). Cambia escenas respecto al último carrusel.
+- Valor: que cada diapositiva enseñe algo y dé ganas de pasar a la siguiente (numerar, dejar una pregunta abierta, "la 4 casi nadie la relaciona").
+- `python3 engine/neon/carrusel.py episodes/<id>` y mira `final_work/contact.jpg`.
 
 ## Comandos
 ```

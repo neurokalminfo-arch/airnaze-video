@@ -1206,3 +1206,28 @@ def water_glass(g, t, fill=1.0, cx=540, cy=1050, s=1.0, col=None, a=1.0):
         g.set_source_rgba(*col, aa * a); g.set_line_width(lw); g.set_line_join(1)
         g.move_to(-wt, top); g.line_to(-wb, bot); g.line_to(wb, bot); g.line_to(wt, top); g.stroke()
     g.restore()
+
+def hook_title(c, t, text, clave=(), until=2.6, y=560, size=96):
+    """Título grande del gancho: visible desde el fotograma 0 (sin entrada lenta) y se va a los ~2,6 s.
+    Úsalo SIEMPRE en la primera escena de los reels: frase de 3–7 palabras que para el scroll."""
+    if t > until + 0.3: return
+    a = 1.0 if t < until else max(0.0, 1 - (t - until) / 0.3)
+    k = 1.0 + 0.04 * math.sin(t * 6)
+    c.save(); c.translate(W / 2, y); c.scale(k, k)
+    c.select_font_face("Inter Display", 0, 1); c.set_font_size(size)
+    words = text.split(); lines = []; cur = []
+    for w in words:
+        tst = " ".join(cur + [w])
+        if c.text_extents(tst).x_advance > W - 140 and cur: lines.append(cur); cur = [w]
+        else: cur.append(w)
+    lines.append(cur)
+    keys = {norm(k) for k in clave}; sp = c.text_extents(" ").x_advance
+    for i, ln in enumerate(lines):
+        ws = [c.text_extents(w).x_advance for w in ln]; tot = sum(ws) + sp * (len(ln) - 1); x = -tot / 2
+        yy = (i - (len(lines) - 1) / 2) * size * 1.1
+        for w, wd in zip(ln, ws):
+            if norm(w) in keys:
+                rrect(c, x - 12, yy - size * 0.82, wd + 24, size * 1.06, 14); c.set_source_rgba(0.42, 0.33, 0.95, 0.95 * a); c.fill()
+            c.move_to(x, yy); c.text_path(w); c.set_line_width(12); c.set_line_join(cairo.LINE_JOIN_ROUND)
+            c.set_source_rgba(0, 0, 0, 0.85 * a); c.stroke_preserve(); c.set_source_rgba(1, 1, 1, a); c.fill(); x += wd + sp
+    c.restore()
