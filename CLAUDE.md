@@ -1,5 +1,7 @@
 # Fábrica diaria de vídeos AirNaze
 
+> **PAUSA 03-12-2026 (manda sobre todo lo demás):** el dueño ha pedido que el **jueves 3 de diciembre de 2026** no se publique nada en redes. Si la fecha de hoy es 2026-12-03: no crees episodio, no hagas commit, no programes nada en Metricool y, si hay algún post de AirNaze (blogId 7796113) programado para hoy, pásalo a borrador (`draft: true`). Termina diciendo "Hoy no se publica (pausa pedida por el dueño)". Desde el 04-12-2026 esta nota no aplica: se sigue con normalidad (y se puede borrar).
+
 Cada día se publica **1 sola pieza** a las **19:00** (hora de Madrid, slot `pm`) en Instagram (@myairnaze) y TikTok (@myairnaze), sin revisión previa, **alternando formato**: un día **reel** (vídeo noche neón) y al día siguiente **carrusel** (diapositivas noche neón).
 
 ## Regla de formato y de valor (desde el 02-12-2026; manda sobre lo de abajo)
