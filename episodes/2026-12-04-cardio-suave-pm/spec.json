@@ -1,0 +1,153 @@
+{
+ "format": "carrusel",
+ "style": "noche-neon",
+ "slot": "pm",
+ "publish_at": "2026-12-04T19:00:00",
+ "pillar": "entrenamiento",
+ "stage": "atraer",
+ "series": "entrena-con-la-nariz",
+ "hook_type": "error",
+ "cta": "guardar",
+ "topic": "Cardio suave que en realidad no lo es: prueba de la frase y prueba de la nariz para saber a qué ritmo vas; la mayoría de días suave y por la nariz, uno o dos fuertes",
+ "caption": "Lo que nadie te cuenta del cardio suave 🏃‍♂️💨 Casi todo el mundo lo hace demasiado rápido.\n\nDos pruebas para tu próxima salida: la de la frase y la de la nariz. La 2 es la que más sorprende.\n\n¿Cuál te ha costado más? Te leo 👇\n\n📌 Guárdalo para tu próxima salida a correr y pásaselo a tu compi de running.",
+ "hashtags": [
+  "#running",
+  "#cardio",
+  "#respiracionnasal",
+  "#entrenar",
+  "#correr",
+  "#airnaze"
+ ],
+ "tiktok_title": "Lo que nadie te cuenta del cardio suave",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titulo": "Lo que nadie te cuenta del cardio suave",
+   "clave": [
+    "cardio",
+    "suave"
+   ],
+   "texto": "Casi todo el mundo lo hace demasiado rápido. Compruébalo hoy.",
+   "escena": {
+    "nombre": "corredor",
+    "boca": 1,
+    "jadeo": 1,
+    "pulso": 2.6,
+    "t": 2.3
+   }
+  },
+  {
+   "tipo": "info",
+   "numero": "1",
+   "titulo": "La prueba de la frase",
+   "clave": [
+    "frase"
+   ],
+   "texto": "Mientras corres, di una frase entera en voz alta. Si te sale de un tirón, vas suave. Si se corta a la mitad, has subido de marcha.",
+   "escena": {
+    "nombre": "bocadillo",
+    "t": 2.0
+   }
+  },
+  {
+   "tipo": "info",
+   "numero": "2",
+   "titulo": "La prueba de la nariz",
+   "clave": [
+    "nariz"
+   ],
+   "texto": "Cierra la boca un minuto. Si puedes seguir solo por la nariz sin agobiarte, ese es tu ritmo cómodo.",
+   "escena": {
+    "nombre": "corredor",
+    "nariz": 1,
+    "pulso": 1.2,
+    "t": 1.6
+   }
+  },
+  {
+   "tipo": "info",
+   "numero": "3",
+   "titulo": "Si solo te salen palabras sueltas",
+   "clave": [
+    "palabras",
+    "sueltas"
+   ],
+   "texto": "Eso ya es ir fuerte. Está bien a ratos, pero no es cardio suave aunque lo llames así.",
+   "escena": {
+    "nombre": "cuentavueltas",
+    "val": 0.85,
+    "t": 2.0
+   }
+  },
+  {
+   "tipo": "info",
+   "numero": "4",
+   "titulo": "El error: todos los días a tope",
+   "clave": [
+    "a",
+    "tope"
+   ],
+   "texto": "Si cada salida acaba contigo jadeando por la boca, no le dejas al cuerpo días tranquilos para recuperar.",
+   "escena": {
+    "nombre": "corredor",
+    "boca": 1,
+    "jadeo": 1,
+    "pulso": 3.2,
+    "t": 3.0
+   }
+  },
+  {
+   "tipo": "info",
+   "numero": "5",
+   "titulo": "Lo que sí funciona",
+   "clave": [
+    "funciona"
+   ],
+   "texto": "La mayoría de días, suave y por la nariz. Uno o dos días, fuerte de verdad. Así llegas con ganas a la siguiente.",
+   "escena": {
+    "nombre": "semana",
+    "t": 2.0
+   }
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Tu próxima salida",
+   "clave": [
+    "próxima"
+   ],
+   "izq": {
+    "titulo": "A tope desde el minuto 1",
+    "texto": "Sales rápido, a los 10 minutos jadeas por la boca y vuelves reventado."
+   },
+   "der": {
+    "titulo": "Suave y por la nariz",
+    "texto": "Empiezas hablando en frases, sigues por la nariz y, si quieres, aprietas al final."
+   },
+   "escena": {
+    "nombre": "cuentavueltas",
+    "val": 0.3,
+    "txt": "ritmo cómodo",
+    "t": 2.0
+   }
+  },
+  {
+   "tipo": "producto",
+   "titulo": "¿La nariz no te da para tanto?",
+   "clave": [
+    "nariz"
+   ],
+   "items": [
+    "Pads que se pegan por fuera",
+    "Un arco que se conecta a ellos",
+    "Aguanta el sudor del entreno"
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "Pruébalo en tu próxima salida",
+   "texto": "¿Cuál te ha costado más: la frase o la nariz? Te leo en comentarios.",
+   "guardar": "Guárdalo para tu próxima salida a correr",
+   "compartir": "Pásaselo a tu compi de running"
+  }
+ ]
+}
