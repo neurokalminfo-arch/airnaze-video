@@ -1,0 +1,130 @@
+{
+ "format": "carrusel",
+ "style": "estudio-3d",
+ "slot": "pm",
+ "publish_at": "2026-12-08T19:00:00",
+ "pillar": "respiracion",
+ "stage": "atraer",
+ "series": "ninguna",
+ "hook_type": "dato",
+ "cta": "guardar",
+ "topic": "Lo que tu nariz hace con el aire frío de invierno y la boca no: filtra, templa, humedece y frena la respiración; prueba al salir a la calle (labios cerrados los primeros minutos) y la boca abierta con frío frente a la nariz",
+ "caption": "Lo que tu nariz hace con el aire frío (y la boca no) ❄️👃\n\nCon el frío de estos días, cada vez que respiras pasa algo que casi nadie nota. 4 cosas que hace tu nariz y una prueba para la próxima vez que salgas a la calle. La 4 es la que menos gente relaciona.\n\n¿Tú sales con la boca abierta o cerrada cuando hace frío? Te leo 👇\n\n📌 Guárdalo para tu próxima salida con frío y mándaselo a quien sale a correr en invierno con la boca abierta.",
+ "hashtags": [
+  "#respiracionnasal",
+  "#invierno",
+  "#frio",
+  "#respirarmejor",
+  "#habitos",
+  "#airnaze"
+ ],
+ "tiktok_title": "Lo que tu nariz hace con el aire frío",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titulo": "Lo que tu nariz hace con el aire frío",
+   "clave": [
+    "nariz",
+    "frío"
+   ],
+   "texto": "Y la boca no. 4 cosas que pasan en cada respiración. La 4 casi nadie la relaciona.",
+   "escena": {
+    "nombre": "3d:portada"
+   }
+  },
+  {
+   "tipo": "info",
+   "numero": "1",
+   "titulo": "Filtra lo que respiras",
+   "clave": [
+    "Filtra"
+   ],
+   "texto": "Los pelillos y la mucosa de la nariz atrapan polvo y partículas antes de que lleguen más adentro. Por la boca, entra todo tal cual.",
+   "escena": {
+    "nombre": "3d:filtra"
+   }
+  },
+  {
+   "tipo": "info",
+   "numero": "2",
+   "titulo": "Templa el aire helado",
+   "clave": [
+    "Templa"
+   ],
+   "texto": "Fuera hace frío, pero cuando el aire pasa por la nariz llega más templado a la garganta. Por eso respirar por la boca en la calle se nota tan frío.",
+   "escena": {
+    "nombre": "3d:templa"
+   }
+  },
+  {
+   "tipo": "info",
+   "numero": "3",
+   "titulo": "Le añade humedad",
+   "clave": [
+    "humedad"
+   ],
+   "texto": "El aire de invierno es seco, y más con la calefacción. La nariz lo humedece por el camino; la boca abierta acaba seca y con picor.",
+   "escena": {
+    "nombre": "3d:humedad"
+   }
+  },
+  {
+   "tipo": "info",
+   "numero": "4",
+   "titulo": "Te hace respirar más despacio",
+   "clave": [
+    "despacio"
+   ],
+   "texto": "Por la nariz el aire encuentra más resistencia, así que la respiración se vuelve más lenta y tranquila. Por la boca, más rápida y por arriba.",
+   "escena": {
+    "nombre": "3d:despacio"
+   }
+  },
+  {
+   "tipo": "info",
+   "numero": "5",
+   "titulo": "Pruébalo al salir a la calle",
+   "clave": [
+    "Pruébalo"
+   ],
+   "texto": "Los primeros minutos fuera: labios cerrados y respira lento por la nariz. Fíjate en cómo notas la garganta frente a cuando sales con la boca abierta.",
+   "escena": {
+    "nombre": "3d:calle"
+   }
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Tú, saliendo a la calle con frío",
+   "clave": [
+    "frío"
+   ],
+   "izq": {
+    "titulo": "Boca abierta",
+    "texto": "El aire entra helado y seco, respiras rápido y llegas con la garganta rasposa."
+   },
+   "der": {
+    "titulo": "Por la nariz",
+    "texto": "El aire llega más templado, respiras más lento y la garganta lo agradece."
+   }
+  },
+  {
+   "tipo": "producto",
+   "titulo": "¿Con el frío se te cierra la nariz?",
+   "clave": [
+    "nariz"
+   ],
+   "items": [
+    "Pads que se pegan por fuera",
+    "Un arco que se conecta a ellos",
+    "Sin pastillas ni sprays"
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "Pruébalo en tu próxima salida",
+   "texto": "¿Sales con la boca abierta o cerrada cuando hace frío? Te leo en comentarios.",
+   "guardar": "Guárdalo para tu próxima salida con frío",
+   "compartir": "Mándaselo a quien sale a correr en invierno con la boca abierta"
+  }
+ ]
+}

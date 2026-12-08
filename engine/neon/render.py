@@ -13,7 +13,7 @@ import audio as AU
 from PIL import Image
 ep = os.path.abspath(sys.argv[1]); work = os.path.join(ep, "final_work"); os.makedirs(work, exist_ok=True)
 spec = json.load(open(os.path.join(ep, "spec.json")))
-L.load_words(os.path.join(ep, "words.json"))
+L.load_words(os.path.join(ep, "words.json")); L.EP[0] = ep
 sp = importlib.util.spec_from_file_location("scenes", os.path.join(ep, "scenes.py")); S = importlib.util.module_from_spec(sp); sp.loader.exec_module(S)
 L.KEY.clear(); L.KEY.update(getattr(S, "KEY", set()))
 TL, END = S.timeline(L)

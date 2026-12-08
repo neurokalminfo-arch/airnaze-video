@@ -2,7 +2,13 @@
 
 > **PAUSA 03-12-2026 (manda sobre todo lo demás):** el dueño ha pedido que el **jueves 3 de diciembre de 2026** no se publique nada en redes. Si la fecha de hoy es 2026-12-03: no crees episodio, no hagas commit, no programes nada en Metricool y, si hay algún post de AirNaze (blogId 7796113) programado para hoy, pásalo a borrador (`draft: true`). Termina diciendo "Hoy no se publica (pausa pedida por el dueño)". Desde el 04-12-2026 esta nota no aplica: se sigue con normalidad (y se puede borrar).
 
-Cada día se publica **1 sola pieza** a las **19:00** (hora de Madrid, slot `pm`) en Instagram (@myairnaze) y TikTok (@myairnaze), sin revisión previa, **alternando formato**: un día **reel** (vídeo noche neón) y al día siguiente **carrusel** (diapositivas noche neón).
+Cada día se publica **1 sola pieza** a las **19:00** (hora de Madrid, slot `pm`) en Instagram (@myairnaze) y TikTok (@myairnaze), sin revisión previa, **alternando formato**: un día **reel** y al día siguiente **carrusel**, los dos en **estilo "estudio 3D"**.
+
+## Estilo "estudio 3D" (desde el 09-12-2026; pedido por el dueño, manda sobre "noche neón")
+- Reels y carruseles se hacen con el **estudio 3D**: dioramas de juguete de arcilla azul en Blender (Python/bpy) sobre una plataforma con aro de neón, a 12 fps, con la capa 2D de siempre encima (subtítulos, títulos, voz de Carlos, música). Skill: **`skills/airnaze-estudio-3d/SKILL.md`**; ejemplos: `muestras/3d-ciclo-nasal/` (reel) y `muestras/3d-carrusel-aire-frio/` (carrusel). Instalación: `bash engine/estudio3d/setup.sh`.
+- La tarea diaria arranca a las **15:30** porque el render 3D de un reel tarda **60–90 min** (sin GPU). Lánzalo en segundo plano y vigílalo (ver la skill).
+- **Plan B**: si Blender falla o a las **18:10** el render 3D del reel no ha terminado, haz ese reel en noche neón (`skills/airnaze-noche-neon/SKILL.md`, misma voz) y dilo en el resumen. En carrusel, si falla el 3D, usa las escenas noche neón.
+- Donde abajo pone "noche neón", léase "estudio 3D" salvo en el plan B.
 
 ## Regla de formato y de valor (desde el 02-12-2026; manda sobre lo de abajo)
 - **Qué toca hoy**: mira el episodio más reciente de `episodes/` (campo `format` de su spec.json; si no lo tiene, es `reel`) y haz el formato contrario. Los reels de la cola (ver abajo) cuentan como reel y solo se publican en día de reel.
@@ -20,10 +26,10 @@ Desde el 02-12-2026, antes de crear un vídeo nuevo, mira `cola/cola.json`:
 - Cuando no quede nada `listo` ni `pendiente-archivo`, vuelve a la producción normal noche neón.
 
 ## Pasos de cada ejecución
-1. `bash engine/neon/setup.sh` (dependencias + fuente Inter). La voz es la de **Carlos en ElevenLabs**: la clave llega en el prompt de la tarea y se usa SOLO como variable de entorno `ELEVENLABS_API_KEY` (nunca en archivos: el repo es público).
+1. `bash engine/estudio3d/setup.sh` (Blender/bpy, Mesa, Xvfb, dependencias del motor 2D y fuente Inter). La voz es la de **Carlos en ElevenLabs**: la clave llega en el prompt de la tarea y se usa SOLO como variable de entorno `ELEVENLABS_API_KEY` (nunca en archivos: el repo es público).
 2. Lee **`ESTRATEGIA.md`** (embudo, series, calendario semanal) y **`aprendizajes.md`** (lo que dicen los datos; manda sobre el calendario base). Haz lo que toque hoy según el día de la semana y el slot; si hay una promesa de CTA pendiente, prioriza cumplirla.
 3. Lee los temas ya usados: `grep -h '"topic"\|"stage"\|"hook_type"' episodes/*/spec.json`. No repitas tema ni gancho de los últimos 30 días. Escribe `episodes/AAAA-MM-DD-<tema-corto>-<slot>/spec.json` con todas las etiquetas (`stage`, `series`, `hook_type`, `cta`, `pillar`). Si el CTA promete un vídeo, apúntalo en "Promesas pendientes" de `aprendizajes.md` (y bórralo de ahí cuando lo cumplas).
-4. (Día de **carrusel**: sigue la sección "Carruseles" de la skill y salta al paso 5.) Día de **reel**: sigue **`skills/airnaze-noche-neon/SKILL.md`** y el ejemplo `muestras/neon-ciclo-nasal/`. Escribe el guion en `spec.json` (`voice`, `style: "noche-neon"`), genera la voz (`python3 engine/neon/tts.py episodes/<id>`), escribe `episodes/<id>/scenes.py`, y `python3 engine/neon/render.py episodes/<id> --frames`: **mira la hoja de contacto** `episodes/<id>/final_work/contact.jpg` (texto completo, nada cortado ni solapado, ninguna escena vacía). Corrige y repite. Después, sin `--frames`, el render completo (~1,5 min).
+4. (Día de **carrusel**: sigue la sección "Carrusel en 3D" de `skills/airnaze-estudio-3d/SKILL.md` —`escenas3d.py`, `render3d.py --carrusel`, `carrusel.py`— y salta al paso 5.) Día de **reel**: sigue **`skills/airnaze-estudio-3d/SKILL.md`** y el ejemplo `muestras/3d-ciclo-nasal/` (el guion, igual que en `skills/airnaze-noche-neon/SKILL.md`). Escribe el guion en `spec.json` (`voice`, `style: "estudio-3d"`), genera la voz (`python3 engine/neon/tts.py episodes/<id>`), escribe `episodes/<id>/scenes.py` (`SHOTS` + `timeline`), `python3 engine/estudio3d/render3d.py episodes/<id> --preview` y `python3 engine/neon/render.py episodes/<id> --frames`: **mira la hoja de contacto** `episodes/<id>/final_work/contact.jpg` (texto completo, nada cortado ni solapado, ninguna toma vacía, el personaje visible). Corrige y repite. Después el render 3D completo en segundo plano (60–90 min) y, al terminar, `python3 engine/neon/render.py episodes/<id>` (~2 min).
    Si ElevenLabs falla tras reintentar unos minutos, usa como respaldo el motor anterior (`bash engine/setup.sh` + `engine/render_v2.py`, estilo collage con voz Piper) y dilo en el resumen.
 5. Reel: comprueba la duración con ffprobe (28–40 s ideal, máx. 45 s; si se pasa, recorta el guion, regenera la voz y vuelve a renderizar). Borra `final_work/`, luego `git add -A && git commit && git push origin main`. URL pública:
    `https://raw.githubusercontent.com/neurokalminfo-arch/airnaze-video/main/episodes/<id>/final.mp4` (comprueba con curl que da 200; puede tardar unos segundos tras el push).
@@ -90,7 +96,8 @@ Estilo **noche neón** (el actual): las etiquetas de abajo + `"style": "noche-ne
 - Iconos: drop, moon, bed, wind, window, clock, run, leaf, phone, sun, nose, check.
 
 ## Motor
-- `engine/neon/` (el que se usa desde el 19-11-2026): estilo "noche neón" dibujado con código (pycairo + glow), subtítulos karaoke arriba, voz Carlos (ElevenLabs), música y efectos sintetizados, -14 LUFS. Skill: `skills/airnaze-noche-neon/SKILL.md`.
+- `engine/estudio3d/` (el que se usa desde el 09-12-2026): estilo "estudio 3D" (Blender/bpy, EEVEE por software en Xvfb, 12 fps) + capa 2D de `engine/neon/`. Skill: `skills/airnaze-estudio-3d/SKILL.md`.
+- `engine/neon/` (del 19-11-2026 al 08-12-2026; ahora plan B y capa 2D del estudio 3D): estilo "noche neón" dibujado con código (pycairo + glow), subtítulos karaoke arriba, voz Carlos (ElevenLabs), música y efectos sintetizados, -14 LUFS. Skill: `skills/airnaze-noche-neon/SKILL.md`.
 - `engine/render_v2.py` (respaldo si falla ElevenLabs): estilo "kinetic + collage": papel rasgado, cinta, riso, garabatos a 12 fps, tipografía a golpes, cortes en el beat (112 bpm), subtítulos karaoke, música + SFX sintetizados, voz Piper (es_ES davefx), -14 LUFS. Fuentes OFL en `assets/fonts/`.
 - `engine/render.py`: motor antiguo (v1), solo de respaldo si v2 falla.
 - Nunca subas claves a este repositorio (es público).

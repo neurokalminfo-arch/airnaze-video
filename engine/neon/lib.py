@@ -1231,3 +1231,44 @@ def hook_title(c, t, text, clave=(), until=2.6, y=560, size=96):
             c.move_to(x, yy); c.text_path(w); c.set_line_width(12); c.set_line_join(cairo.LINE_JOIN_ROUND)
             c.set_source_rgba(0, 0, 0, 0.85 * a); c.stroke_preserve(); c.set_source_rgba(1, 1, 1, a); c.fill(); x += wd + sp
     c.restore()
+
+
+# ---------------- estudio 3D (tomas renderizadas en Blender: engine/estudio3d) ----------------
+EP = [None]        # carpeta del episodio (la pone render.py)
+_SHOT_CACHE = {}
+
+def bg_estudio(c, t=0.0):
+    """Fondo del estilo estudio 3D: azul noche profundo con halo central y motas que suben."""
+    c.set_source(lin(0, 0, 0, H, [(0, (0.02, 0.04, 0.14)), (0.55, (0.05, 0.10, 0.32)), (1, (0.02, 0.03, 0.10))])); c.paint()
+    c.set_source(rad(W / 2, 1050, 60, 1000, [(0, (0.25, 0.45, 1.0, 0.30)), (1, (0.25, 0.45, 1.0, 0))])); c.paint()
+    r = random.Random(11)
+    for i in range(50):
+        x = r.uniform(0, W); y = (r.uniform(0, H) - t * r.uniform(5, 16)) % H
+        c.set_source_rgba(0.8, 0.88, 1, r.uniform(0.12, 0.45)); c.arc(x, y, r.uniform(1, 2.4), 0, 6.3); c.fill()
+
+def _shot_surface(path):
+    s = _SHOT_CACHE.get(path)
+    if s is None:
+        im = Image.open(path).convert("RGBA"); a = np.asarray(im).astype(np.uint16)
+        a[:, :, :3] = a[:, :, :3] * a[:, :, 3:4] // 255                     # premultiplicado para cairo
+        bgra = np.ascontiguousarray(a[:, :, [2, 1, 0, 3]].astype(np.uint8))
+        s = cairo.ImageSurface.create_for_data(bytearray(bgra.tobytes()), cairo.FORMAT_ARGB32, im.width, im.height, im.width * 4)
+        if len(_SHOT_CACHE) > 24: _SHOT_CACHE.clear()
+        _SHOT_CACHE[path] = s
+    return s
+
+def shot(F, name, t, t0, z=1.0, dy=0.0, fps=12, bg=True):
+    """Pinta el fotograma de la toma 3D `name` que toca en el instante t (la toma empieza en t0) en la capa base.
+    Si solo hay unos pocos fotogramas (render --preview), usa el más cercano. z/dy = zoom y desplazamiento 2D extra."""
+    if bg: bg_estudio(F.b, t)
+    d = os.path.join(EP[0] or ".", "final_work", "3d", name)
+    if not os.path.isdir(d): return
+    want = max(1, int((t - t0) * fps) + 1)
+    p = os.path.join(d, f"f_{want:04d}.png")
+    if not os.path.exists(p):
+        have = sorted(int(f[2:6]) for f in os.listdir(d) if f.startswith("f_") and f.endswith(".png"))
+        if not have: return
+        p = os.path.join(d, f"f_{min(have, key=lambda k: abs(k - want)):04d}.png")
+    s = _shot_surface(p); k = W / s.get_width() * z
+    c = F.b; c.save(); c.translate(W / 2, H / 2 + dy); c.scale(k, k); c.translate(-s.get_width() / 2, -s.get_height() / 2)
+    c.set_source_surface(s, 0, 0); c.get_source().set_filter(cairo.FILTER_BEST); c.paint(); c.restore()

@@ -38,9 +38,16 @@ def esc_dato(F, t, **p):
 PRESETS = {"dormitorio": (esc_dormitorio, (0, 480, 1080, 1420)), "nariz": (esc_nariz, (40, 400, 1040, 1400)),
            "ondas": (esc_ondas, (0, 760, 1080, 1660)), "dato": (esc_dato, (90, 500, 990, 1250))}
 
+EP3D = [None]
 def render_escena(esc, custom):
     nombre = esc.get("nombre"); t = esc.get("t", 3.0)
     params = {k: v for k, v in esc.items() if k not in ("nombre", "t", "recorte")}
+    if nombre.startswith("3d:"):                      # still 3D (engine/estudio3d/render3d.py --carrusel)
+        F = L.Frame(); L.bg_estudio(F.b, t); base = F.compose().crop((90, 510, 990, 1410))
+        p = os.path.join(EP3D[0], "final_work", "3d", nombre[3:] + ".png")
+        if not os.path.exists(p): raise SystemExit(f"falta el still 3D {p}: ejecuta engine/estudio3d/render3d.py <ep> --carrusel")
+        im = Image.open(p).convert("RGBA").resize(base.size, Image.LANCZOS); base.alpha_composite(im)
+        return base
     if nombre in PRESETS: fn, crop = PRESETS[nombre]
     elif custom and hasattr(custom, nombre): fn, crop = getattr(custom, nombre), (0, 400, 1080, 1500)
     else: raise SystemExit(f"escena desconocida: {nombre}")
@@ -183,7 +190,7 @@ def slide(sd, i, n, custom, ep):
     return img.convert("RGB")
 
 if __name__ == "__main__":
-    ep = os.path.abspath(sys.argv[1]); spec = json.load(open(os.path.join(ep, "spec.json")))
+    ep = os.path.abspath(sys.argv[1]); spec = json.load(open(os.path.join(ep, "spec.json"))); EP3D[0] = ep
     custom = None
     if os.path.exists(os.path.join(ep, "escenas.py")):
         sp = importlib.util.spec_from_file_location("escenas", os.path.join(ep, "escenas.py")); custom = importlib.util.module_from_spec(sp); sp.loader.exec_module(custom)
