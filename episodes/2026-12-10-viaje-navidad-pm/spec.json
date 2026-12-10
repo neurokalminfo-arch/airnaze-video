@@ -1,0 +1,91 @@
+{
+ "format": "carrusel",
+ "style": "estudio-3d",
+ "slot": "pm",
+ "publish_at": "2026-12-10T19:00:00",
+ "pillar": "habitos",
+ "stage": "atraer",
+ "series": "ninguna",
+ "hook_type": "error",
+ "cta": "compartir",
+ "topic": "Viaje largo de Navidad (coche, tren o avión): 5 errores que te hacen llegar con la nariz seca y hecho polvo (calefacción del coche a la cara, dormirte en el asiento con la boca abierta, solo café y nada de agua, horas sin moverte, llegar y dormir en un cuarto cerrado con calefacción a tope) y qué hacer en cada uno",
+ "caption": "5 errores en el viaje de Navidad que te hacen llegar hecho polvo 🚗✈️\n\nCoche, tren o avión: horas de aire caliente y seco, sentado y medio dormido con la boca abierta. Aquí tienes los 5 errores más típicos y qué hacer en cada uno para llegar con la nariz y la cabeza en su sitio. El 2 lo hace casi todo el mundo.\n\n¿Tú este año vas en coche, tren o avión? Te leo 👇\n\n📌 Guárdalo para el viaje de estas fiestas y mándaselo a quien conduce en tu familia.",
+ "hashtags": [
+  "#navidad",
+  "#viajes",
+  "#viajeencoche",
+  "#respirarmejor",
+  "#habitos",
+  "#airnaze"
+ ],
+ "tiktok_title": "5 errores en el viaje de Navidad",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titulo": "5 errores en el viaje de Navidad",
+   "clave": ["errores", "Navidad"],
+   "texto": "Coche, tren o avión: por qué llegas con la nariz seca y hecho polvo. El 2 lo hace casi todo el mundo.",
+   "escena": {"nombre": "3d:portada"}
+  },
+  {
+   "tipo": "info",
+   "numero": "1",
+   "titulo": "La calefacción, directa a la cara",
+   "clave": ["a la cara"],
+   "texto": "Horas de aire caliente en la cara te secan nariz y ojos. Mejor hacia los pies, sin ponerla a tope, y abre un poco la ventanilla en cada parada.",
+   "escena": {"nombre": "3d:coche"}
+  },
+  {
+   "tipo": "info",
+   "numero": "2",
+   "titulo": "Dormirte con la boca abierta",
+   "clave": ["boca abierta"],
+   "texto": "La cabeza cae, la boca se abre y te despiertas con la boca seca. Apoya bien el cuello, labios cerrados y lengua en el paladar al cerrar los ojos.",
+   "escena": {"nombre": "3d:asiento"}
+  },
+  {
+   "tipo": "info",
+   "numero": "3",
+   "titulo": "Solo café y nada de agua",
+   "clave": ["agua"],
+   "texto": "El aire del coche con calefacción o de la cabina del avión es seco. Lleva una botella a mano y bebe a sorbos durante el viaje, no todo de golpe al llegar.",
+   "escena": {"nombre": "3d:agua"}
+  },
+  {
+   "tipo": "info",
+   "numero": "4",
+   "titulo": "Horas sin moverte",
+   "clave": ["sin moverte"],
+   "texto": "Encogido en el asiento, respiras corto y por arriba. Cada rato, levántate o para: estira, suelta los hombros y haz 5 respiraciones lentas por la nariz.",
+   "escena": {"nombre": "3d:parada"}
+  },
+  {
+   "tipo": "info",
+   "numero": "5",
+   "titulo": "Llegar y dormir en un cuarto cerrado",
+   "clave": ["cuarto cerrado"],
+   "texto": "Casa de la familia, calefacción a tope y la ventana sin abrir en días. Al llegar, ventila tu cuarto unos minutos y baja un poco la calefacción antes de dormir.",
+   "escena": {"nombre": "3d:cuarto"}
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Tú, en el viaje de estas fiestas",
+   "clave": ["fiestas"],
+   "izq": {"titulo": "Así llegas mal", "texto": "Aire caliente a la cara, boca abierta al dormirte, solo café y horas sin parar."},
+   "der": {"titulo": "Así llegas bien", "texto": "Aire a los pies, labios cerrados, agua a sorbos y una parada para estirar y respirar."}
+  },
+  {
+   "tipo": "producto",
+   "titulo": "¿En los viajes se te cierra la nariz?",
+   "clave": ["nariz"],
+   "items": ["Pads que se pegan por fuera", "Un arco que se conecta a ellos", "Discreto y sin pastillas ni sprays"]
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "Que el viaje no te deje hecho polvo",
+   "texto": "¿Este año vas en coche, tren o avión? Te leo en comentarios.",
+   "guardar": "Guárdalo para el viaje de estas fiestas",
+   "compartir": "Mándaselo a quien conduce en tu familia"
+  }
+ ]
+}
