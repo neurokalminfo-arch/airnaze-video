@@ -1,0 +1,101 @@
+{
+ "format": "carrusel",
+ "style": "estudio-3d",
+ "slot": "pm",
+ "publish_at": "2026-12-14T19:00:00",
+ "pillar": "habitos",
+ "stage": "atraer",
+ "series": "tu-noche-mejor",
+ "hook_type": "pregunta",
+ "cta": "guardar",
+ "topic": "Nariz seca al despertar en invierno por cosas de casa: calefacción a tope toda la noche, radiador pegado al cabecero, beber menos porque no hay sed, dormir con la boca abierta; prueba de la ropa tendida que se seca en nada; noche reseca frente a noche apañada",
+ "caption": "¿Te despiertas con la nariz seca estos días? 🏠👃\n\nNo es solo el frío de la calle: hay cosas de tu casa que resecan el aire mientras duermes. 4 que casi nadie mira y una prueba para saber si tu casa tiene el aire seco. La 2 la tienes seguramente en tu cuarto.\n\n¿Cuál de las 4 te pasa a ti? Te leo 👇\n\n📌 Guárdalo para esta noche, antes de encender la calefacción, y mándaselo a quien duerme con el radiador a tope.",
+ "hashtags": [
+  "#calefaccion",
+  "#invierno",
+  "#dormirmejor",
+  "#respirarmejor",
+  "#habitos",
+  "#airnaze"
+ ],
+ "tiktok_title": "Lo que en casa te reseca la nariz",
+ "slides": [
+  {
+   "tipo": "portada",
+   "titulo": "¿Te despiertas con la nariz seca?",
+   "clave": ["nariz", "seca"],
+   "texto": "No es solo el frío de fuera. 4 cosas de tu casa que resecan el aire mientras duermes. La 2 la tienes en tu cuarto.",
+   "escena": {"nombre": "3d:portada"}
+  },
+  {
+   "tipo": "info",
+   "numero": "1",
+   "titulo": "Calefacción a tope toda la noche",
+   "clave": ["toda la noche"],
+   "texto": "Al calentar el aire, este se vuelve más seco. Prográmala para que baje al irte a dormir: el cuarto algo más fresco también ayuda a coger el sueño.",
+   "escena": {"nombre": "3d:toda_noche"}
+  },
+  {
+   "tipo": "info",
+   "numero": "2",
+   "titulo": "El radiador pegado al cabecero",
+   "clave": ["cabecero"],
+   "texto": "Pasas 7 u 8 horas con la cara recibiendo aire caliente y seco. Separa un poco la cama o cierra la llave de ese radiador por la noche.",
+   "escena": {"nombre": "3d:cabecero"}
+  },
+  {
+   "tipo": "info",
+   "numero": "3",
+   "titulo": "Bebes menos porque no tienes sed",
+   "clave": ["sed"],
+   "texto": "Con frío apetece menos beber, pero la calefacción sigue secando. Ve bebiendo durante el día y deja un vaso de agua en la mesilla.",
+   "escena": {"nombre": "3d:agua"}
+  },
+  {
+   "tipo": "info",
+   "numero": "4",
+   "titulo": "Dormir con la boca abierta",
+   "clave": ["boca abierta"],
+   "texto": "El aire seco entra directo, sin pasar por la nariz, que es la que lo humedece. Al tumbarte: labios cerrados y unas respiraciones lentas por la nariz.",
+   "escena": {"nombre": "3d:boca"}
+  },
+  {
+   "tipo": "info",
+   "numero": "5",
+   "titulo": "La prueba de la ropa tendida",
+   "clave": ["ropa"],
+   "texto": "Si en tu casa la ropa se seca en un par de horas, el aire está seco. Tenderla dentro del cuarto le devuelve algo de humedad al aire.",
+   "escena": {"nombre": "3d:tendedero"}
+  },
+  {
+   "tipo": "comparar",
+   "titulo": "Tu noche con la calefacción puesta",
+   "clave": ["calefacción"],
+   "izq": {
+    "titulo": "Noche reseca",
+    "texto": "Calefacción a tope, radiador en la cara, sin agua cerca y boca abierta."
+   },
+   "der": {
+    "titulo": "Noche apañada",
+    "texto": "Calefacción que baja, cama separada, vaso en la mesilla y labios cerrados."
+   }
+  },
+  {
+   "tipo": "producto",
+   "titulo": "¿Además notas la nariz algo cerrada?",
+   "clave": ["nariz"],
+   "items": [
+    "Pads que se pegan por fuera",
+    "Un arco que se conecta a ellos",
+    "Sin pastillas ni sprays"
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "titulo": "Esta noche, revisa tu cuarto",
+   "texto": "¿Cuál de las 4 te pasa a ti? Te leo en comentarios.",
+   "guardar": "Guárdalo para esta noche, antes de encender la calefacción",
+   "compartir": "Mándaselo a quien duerme con el radiador a tope"
+  }
+ ]
+}
