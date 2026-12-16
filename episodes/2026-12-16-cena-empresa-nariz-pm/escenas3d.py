@@ -138,7 +138,7 @@ def llegada(K):                       # en la puerta del restaurante, con frío 
     K.box((1.35, 1.14, 1.35), (1.3, 0.06, 2.6), AMBAR, 0.03, em=0.9); K.box((1.35, 1.08, 1.35), (0.07, 0.06, 2.6), K.NAVY, 0.01)
     K.box((1.35, 1.05, 3.15), (1.9, 0.12, 0.5), K.NAVY, 0.08); K.text("CENA", (1.35, 0.96, 3.15), 0.36, AMBAR, extrude=0.02, em=1.5)
     nariz(K, (-0.65, -0.2, 0), rot=R(14), s=1.0, ojos="susto", bufanda=CORAL, col=(0.36, 0.34, 1.0))
-    K.ball((-0.90, -1.20, 0.80), 0.11, (0.25, 0.8, 1.0), scale=(0.85, 0.85, 1.5), rough=0.1)
+    K.ball((-0.90, -1.24, 0.885), 0.08, (0.25, 0.8, 1.0), scale=(0.85, 0.85, 1.5), rough=0.1)
     random.seed(4)
     for _ in range(55): K.ball((random.uniform(-3, 3), random.uniform(-1.2, 1.0), random.uniform(0.3, 4.2)), random.uniform(0.025, 0.055), K.WHITE)
     luz(contra=CIAN, ec=500, e=600); punto((1.3, 0.2, 1.4), 120, AMBAR); K.camera(target=(0.2, 0, 1.6), dist=7.0, height=0.5, ang=-18, lens=44, f1=1)
