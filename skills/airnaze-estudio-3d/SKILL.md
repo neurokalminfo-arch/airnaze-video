@@ -48,6 +48,8 @@ Dos partes (mira la muestra):
 - En `spec.json`, cada diapositiva usa `"escena": {"nombre": "3d:<nombre>"}`. Después, `python3 engine/neon/carrusel.py episodes/<id>` y **mira** `final_work/contact.jpg`.
 - Diorama distinto en cada diapositiva y distintos del último carrusel. AirNaze (penúltima) sin escena: tarjeta del motor (o foto real de `assets/product/` si la hay). **Nunca modeles el producto** (ni arco ni pads).
 
+- **Diseño "mapa"** (16-12-2026, para variar el molde del recuadro): `python3 engine/neon/carrusel_mapa.py episodes/<id>` en vez de `carrusel.py`. Escena 3D a sangre, cielo que cambia con la hora (`cielo`) y línea de tiempo arriba con `numero: "21:00"`. Stills a 1080 (`RES = 1080`) con `shift_y` en la cámara para dejar libre el tercio de arriba. Ejemplo: `episodes/2026-12-16-cena-empresa-nariz-pm/` (personaje: nariz de arcilla con patas, `nariz(K, ...)`, reutilizable). Los neones con `em` ≤ 1,6 conservan su color; por encima salen blancos.
+
 ## Reglas visuales
 - Siempre la plataforma con aro de neón y fondo azul noche (lo pone `L.shot`/`L.bg_estudio`). Arcilla azul y blanca, acentos de neón con sentido (cian bien, rosa problema, verde solución).
 - El personaje se ve siempre bien (cabeza grande, cámara a su altura o un poco por encima). Nada de cámaras que atraviesen paredes ni objetos cortados por la mitad en primer plano.

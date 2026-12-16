@@ -62,8 +62,8 @@ if "--carrusel" in args:
     E = load("escenas3d.py")
     for name, fn in E.ESCENAS3D.items():
         if only and name not in only: continue
-        t = time.time(); S = K.reset(1, res=900, samples=16)
-        S.render.resolution_x = 900; S.render.resolution_y = 900
+        t = time.time(); R = getattr(E, "RES", 900); S = K.reset(1, res=R, samples=16)
+        S.render.resolution_x = R; S.render.resolution_y = R
         fn(K)
         p = os.path.join(out3d, f"{name}.png"); S.render.filepath = p
         bpy.ops.render.render(write_still=True); bloom(p)
