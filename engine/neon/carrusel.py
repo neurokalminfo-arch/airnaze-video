@@ -7,6 +7,7 @@ Opcional: episodes/<id>/escenas.py con funciones propias  def nombre(F, t, **par
 Tipos de diapositiva ("tipo"):
   portada  · titulo (gancho, 4–9 palabras), texto (subtítulo corto), clave [palabras resaltadas], escena
   info     · numero (opcional, "1"), titulo, texto (≤ 200 caracteres), clave, escena
+  pregunta · etiqueta ("Pregunta 1 de 2"), titulo, opciones [{letra: "A", texto}, …], escena  (formato test)
   comparar · titulo, izq {titulo, texto}, der {titulo, texto}  (mal ✖ vs bien ✓), escena opcional debajo
   producto · titulo, items [2–3 rasgos reales], img (foto real de assets/product/, opcional)
   cierre   · titulo (la acción), texto, guardar (frase), compartir (frase con destinatario concreto)
@@ -127,6 +128,23 @@ def slide(sd, i, n, custom, ep):
             font(c, 150); c.set_source_rgb(*L.VIO); c.move_to(64, 300); c.show_text(str(sd["numero"])); y = 380
         y = draw_title(c, sd["titulo"], 64, y + 40 if not sd.get("numero") else y, 72, SW - 128, clave)
         if sd.get("texto"): y = draw_text(c, sd["texto"], 64, y + 16, 42, SW - 128)
+        panel_top = y + 30
+    elif tipo == "pregunta":                     # test: etiqueta "Pregunta 1 de 2", título y opciones A/B/C en píldoras
+        font(c, 34); c.set_source_rgb(*L.CYAN); c.move_to(64, 200); c.show_text(sd.get("etiqueta", "").upper())
+        y = draw_title(c, sd["titulo"], 64, 290, 72, SW - 128, clave)
+        cols = {"A": L.GOLD, "B": L.CYAN, "C": L.PINK}
+        for k, op in enumerate(sd.get("opciones", [])):
+            letra = op.get("letra", "ABC"[k]); col = cols.get(letra, L.VIO)
+            font(c, 38, bold=False); lines = wrap(c, op["texto"], SW - 128 - 150)
+            bh = 40 + len(lines) * 50; by = y + 10
+            L.rrect(c, 64, by, SW - 128, bh, 28); c.set_source_rgba(0.08, 0.07, 0.2, 0.88); c.fill_preserve()
+            c.set_source_rgba(*col, 0.9); c.set_line_width(4); c.stroke()
+            c.set_source_rgb(*col); c.arc(124, by + bh / 2, 34, 0, 6.3); c.fill()
+            font(c, 40); e = c.text_extents(letra); c.set_source_rgb(0.05, 0.05, 0.15)
+            c.move_to(124 - e.x_advance / 2 - e.x_bearing, by + bh / 2 + 14); c.show_text(letra)
+            font(c, 38, bold=False); c.set_source_rgb(1, 1, 1)
+            for j, ln in enumerate(lines): c.move_to(190, by + 58 + j * 50); c.show_text(ln)
+            y = by + bh + 8
         panel_top = y + 30
     elif tipo == "comparar":
         y = draw_title(c, sd["titulo"], 64, 230, 76, SW - 128, clave)
