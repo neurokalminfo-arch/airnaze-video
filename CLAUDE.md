@@ -1,6 +1,6 @@
 # Fábrica diaria de vídeos AirNaze
 
-Cada día se publica **1 reel** a las **19:00** (hora de Madrid, slot `pm`) en Instagram (@myairnaze) y TikTok (@myairnaze), sin revisión previa, con **un estilo visual distinto cada día**.
+Cada día se publica **1 reel** a las **19:00** (hora de Madrid, slot `pm`) en Instagram (@myairnaze), **Facebook** (página de AirNaze, desde el 25-12-2026) y TikTok (@myairnaze), sin revisión previa, con **un estilo visual distinto cada día**.
 
 ## Cinco estilos en C++ que rotan (desde el 23-12-2026; pedido por el dueño, manda sobre todo lo de abajo)
 - El dueño ha sustituido el estudio 3D y la noche neón por cinco estilos hechos con un motor propio en C++: **`cpp-humo`** (humo real), **`cpp-burbuja`** (la burbuja), **`cpp-linea`** (una línea), **`cpp-viaje`** (viaje por la nariz) y **`cpp-rostro`** (rostro de luz). Objetivo: contenido variado que no sature.
@@ -47,7 +47,7 @@ Desde el 02-12-2026, antes de crear un vídeo nuevo, mira `cola/cola.json`:
 5. Reel: comprueba la duración con ffprobe (28–40 s ideal, máx. 45 s; si se pasa, recorta el guion, regenera la voz y vuelve a renderizar). Borra `final_work/`, luego `git add -A && git commit && git push origin main`. URL pública:
    `https://raw.githubusercontent.com/neurokalminfo-arch/airnaze-video/main/episodes/<id>/final.mp4` (comprueba con curl que da 200; puede tardar unos segundos tras el push).
 6. Programa en Metricool (`createScheduledPost`, `draft: false`, `autoPublish: true`, zona `Europe/Madrid`):
-   - blogId **7796113** (marca Airnaze) · providers `[instagram, tiktok]` · `instagramData: {type: REEL, showReelOnFeed: true}` · `tiktokData: {title: tiktok_title, privacyOption: PUBLIC_TO_EVERYONE}` · texto = caption + hashtags.
+   - blogId **7796113** (marca Airnaze) · providers `[instagram, facebook, tiktok]` · `instagramData: {type: REEL, showReelOnFeed: true, isAiGenerated: true}` · `facebookData: {type: REEL, title: tiktok_title}` · `tiktokData: {title: tiktok_title, privacyOption: PUBLIC_TO_EVERYONE}` · texto = caption + hashtags.
    - Si Metricool da "internal error while storing the media", reintenta tras unos segundos.
    - Si la hora del slot ya pasó, no lo publiques: dilo en el resumen.
    - NO toques las marcas Fetbull, Valkyra, neurokalm ni La Gran Pregunta.
